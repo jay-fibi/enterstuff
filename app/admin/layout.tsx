@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import Link from "next/link";
 import { LayoutDashboard, Package, Warehouse, Tag, Settings, ChevronRight } from "lucide-react";
+import { LogoutButton } from "@/src/components/admin/logout-button";
 
 export const metadata: Metadata = {
   title: "Admin | The GF Enterprise",
@@ -15,7 +17,16 @@ const adminNav = [
   { label: "Settings", href: "/admin/settings", icon: Settings },
 ];
 
-export default function AdminLayout({ children }: { children: React.ReactNode }) {
+export default async function AdminLayout({ children }: { children: React.ReactNode }) {
+  const cookieStore = await cookies();
+  const adminSession = cookieStore.get("admin_session");
+  const isAuthenticated = adminSession?.value === "authenticated";
+
+  // If not authenticated, render just the children (login page)
+  if (!isAuthenticated) {
+    return <>{children}</>;
+  }
+
   return (
     <div className="min-h-screen bg-neutral-50 flex">
       {/* Sidebar */}
@@ -36,10 +47,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             </Link>
           ))}
         </nav>
-        <div className="px-6 py-4 border-t border-neutral-800">
+        <div className="px-6 py-4 border-t border-neutral-800 flex items-center justify-between">
           <Link href="/" className="text-xs text-neutral-500 hover:text-neutral-300 transition-colors flex items-center gap-1">
             Back to Storefront <ChevronRight size={12} />
           </Link>
+          <LogoutButton />
         </div>
       </aside>
 

@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Instagram, Twitter, Facebook, Youtube, Mail } from "lucide-react";
 
 const footerLinks = {
@@ -33,6 +36,13 @@ const socialLinks = [
 ];
 
 export function Footer() {
+  const pathname = usePathname();
+
+  // Hide footer on admin pages
+  if (pathname.startsWith("/admin")) {
+    return null;
+  }
+
   return (
     <footer className="bg-neutral-950 text-neutral-300">
       {/* Newsletter Section */}

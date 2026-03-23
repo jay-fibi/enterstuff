@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ShoppingBag,
@@ -15,14 +16,17 @@ import {
 const navLinks = [
   { label: "New Arrivals", href: "/products?filter=new" },
   { label: "Men", href: "/products?category=mens" },
-  { label: "Women", href: "/products?category=womens" },
-  { label: "Accessories", href: "/products?category=accessories" },
-  { label: "Footwear", href: "/products?category=footwear" },
 ];
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const pathname = usePathname();
+
+  // Hide header on admin pages
+  if (pathname.startsWith("/admin")) {
+    return null;
+  }
 
   return (
     <>
@@ -89,7 +93,7 @@ export function Header() {
                 <Heart size={20} />
               </Link>
               <Link
-                href="/account"
+                href="/login"
                 className="hidden sm:flex p-2 text-neutral-600 hover:text-neutral-900 transition-colors"
               >
                 <User size={20} />
@@ -165,11 +169,11 @@ export function Header() {
                     <Heart size={16} /> Wishlist
                   </Link>
                   <Link
-                    href="/account"
+                    href="/login"
                     className="flex items-center gap-2 px-3 py-2 text-sm text-neutral-600"
                     onClick={() => setMobileMenuOpen(false)}
                   >
-                    <User size={16} /> Account
+                    <User size={16} /> Login
                   </Link>
                 </div>
               </nav>

@@ -1,0 +1,16 @@
+{
+  "username": "admin",
+  "password": "admin@123",
+  "passwordHint": "Default: admin@123",
+  "securityQuestions": [
+    {
+      "question": "What is the name of your first pet?",
+      "answer": "gf"
+    },
+    {
+      "question": "What city were you born in?",
+      "answer": "gf"
+    }
+  ],
+  "logo": null
+}
